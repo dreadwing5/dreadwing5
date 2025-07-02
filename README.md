@@ -35,34 +35,6 @@ Here’s a snapshot of my GitHub activity:
 
 ---
 
-
-### **Let’s Connect!**
-I’m always open to collaboration, discussions, or just a friendly chat. Feel free to reach out:
-
-- [Twitter](https://twitter.com/dreadwing5)
-- [LinkedIn](https://www.linkedin.com/in/kysachin/)
-- [GitHub](https://github.com/dreadwing5)
-
----
-
-<h4 align="center">
-  Let’s build something amazing together! 
-</h4>
-
----
-
-
-
-### **Tools & Technologies**
-Here are some of the tools and technologies I work with:
-
-- **Front-end:** React, NextJs Typescript, Javascript  
-- **Back-end:** C#, Dotnet, Node.js, Express
-- **Game Development:** Unity, C#
-- **Version Control:** Git, GitHub
-
----
-
 ### **Fun Fact**
 I believe that the best way to learn is by building. That’s why I’m always working on new projects and experimenting with different technologies. Let’s create something awesome together!
 
