@@ -6,10 +6,6 @@ Apart from work, my current hobbies are playing video games (I love RPGs and str
 
 Currently building [Space Kickers](https://playspacekickers.com).
 
-I put together this website to showcase my interests and the things I'm working on: photography, favourites, music, a focus timer and an algorithm visualizer.
-
-[![dreadwing5.dev](https://raw.githubusercontent.com/dreadwing5/dreadwing5-pages/main/docs/images/home.webp)](https://dreadwing5.dev)
-
 ## More projects
 
 - **[Live Captions](https://github.com/dreadwing5/live-captions):** see-through live captions for Windows, for your mic and computer sound.
