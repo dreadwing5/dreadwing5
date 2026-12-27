@@ -20,4 +20,6 @@ I put together this website to showcase my interests and the things I'm working 
 - **[Laser Warfare](https://github.com/dreadwing5/laser-warfare-unity):** a 2D arcade shooter made in Unity.
 - **[eMithru](https://github.com/dreadwing5/eMithru):** a platform for educators, mentors and mentees.
 
+![My most used languages on GitHub](stats.svg)
+
 [LinkedIn](https://www.linkedin.com/in/kysachin/) · [X](https://twitter.com/dreadwing5)
