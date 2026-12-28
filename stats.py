@@ -1,4 +1,5 @@
-"""Draws stats.svg: public GitHub totals and the most used languages as a pixel skyline, one lit window for each percent."""
+"""Draws stats.svg: public GitHub totals, and the most used languages of every repository without the stats-ignore topic, as a pixel skyline, one lit window for each percent.
+Saves the same percentages to stats.json, which the languages on dreadwing5's site are drawn from."""
 import json
 import os
 import random
@@ -8,6 +9,7 @@ from html import escape
 
 USER = "dreadwing5"
 SHOWN = 6
+IGNORE_TOPIC = "stats-ignore"
 LEFT_OUT = {"HTML", "CSS", "SCSS", "EJS", "Pug", "Jupyter Notebook"}
 
 WIDTH, HEIGHT = 804, 330
@@ -18,14 +20,19 @@ WALL = 10
 SKY, HILL, TOWER, ROOF = "#0f1530", "#18214a", "#2b3d86", "#5a74c9"
 LIT, DARK, INK, SOFT = "#ffd37a", "#1b2759", "#f3f1e7", "#a9b4dc"
 
-# NOTE: only public repositories are asked for, so a token that can see more draws the same languages.
-QUERY = """query($user: String!, $after: String) {
+# NOTE: STATS_TOKEN also sees private repositories. They count towards the languages alone, and are ignored by a topic since a list here would publish their names.
+QUERY = """query($user: String!, $after: String, $pulls: String!) {
+  search(query: $pulls, type: ISSUE) { issueCount }
   user(login: $user) {
     contributionsCollection { contributionCalendar { totalContributions } }
-    pullRequests { totalCount }
-    repositories(first: 100, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
+    repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false) {
       pageInfo { hasNextPage endCursor }
-      nodes { stargazerCount languages(first: 20) { edges { size node { name } } } }
+      nodes {
+        isPrivate
+        stargazerCount
+        repositoryTopics(first: 20) { nodes { topic { name } } }
+        languages(first: 20) { edges { size node { name } } }
+      }
     }
   }
 }"""
@@ -34,22 +41,26 @@ QUERY = """query($user: String!, $after: String) {
 def ask(after):
     request = urllib.request.Request(
         "https://api.github.com/graphql",
-        json.dumps({"query": QUERY, "variables": {"user": USER, "after": after}}).encode(),
+        json.dumps({"query": QUERY, "variables": {"user": USER, "after": after, "pulls": f"author:{USER} type:pr is:public"}}).encode(),
         {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "User-Agent": "profile-stats"},
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         answer = json.load(response)
     if answer.get("errors"):
         raise SystemExit(answer["errors"])
-    return answer["data"]["user"]
+    return answer["data"]
 
 
 def load():
     sizes, stars, after = Counter(), 0, None
     while True:
-        user = ask(after)
+        data = ask(after)
+        user = data["user"]
         for repository in user["repositories"]["nodes"]:
-            stars += repository["stargazerCount"]
+            if not repository["isPrivate"]:
+                stars += repository["stargazerCount"]
+            if any(node["topic"]["name"] == IGNORE_TOPIC for node in repository["repositoryTopics"]["nodes"]):
+                continue
             for edge in repository["languages"]["edges"]:
                 if edge["node"]["name"] not in LEFT_OUT:
                     sizes[edge["node"]["name"]] += edge["size"]
@@ -59,7 +70,7 @@ def load():
         after = page["endCursor"]
     totals = {
         "contributions in the last year": user["contributionsCollection"]["contributionCalendar"]["totalContributions"],
-        "pull requests": user["pullRequests"]["totalCount"],
+        "pull requests": data["search"]["issueCount"],
         "stars": stars,
     }
     whole = sum(sizes.values())
@@ -123,3 +134,6 @@ if __name__ == "__main__":
     print(totals, languages)
     with open("stats.svg", "w", encoding="utf-8", newline="\n") as file:
         file.write(draw(totals, languages))
+    with open("stats.json", "w", encoding="utf-8", newline="\n") as file:
+        json.dump({"languages": [{"name": name, "percent": round(percent)} for name, percent in languages]}, file, indent=2)
+        file.write("\n")
