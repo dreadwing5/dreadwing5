@@ -1,28 +1,28 @@
 {
   "languages": [
     {
-      "name": "JavaScript",
-      "percent": 33
-    },
-    {
       "name": "C#",
-      "percent": 20
-    },
-    {
-      "name": "Java",
-      "percent": 19
-    },
-    {
-      "name": "C",
-      "percent": 10
+      "percent": 30
     },
     {
       "name": "TypeScript",
-      "percent": 6
+      "percent": 25
+    },
+    {
+      "name": "JavaScript",
+      "percent": 22
+    },
+    {
+      "name": "Java",
+      "percent": 9
+    },
+    {
+      "name": "C",
+      "percent": 5
     },
     {
       "name": "Python",
-      "percent": 5
+      "percent": 3
     }
   ]
 }
