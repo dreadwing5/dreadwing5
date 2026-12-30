@@ -8,12 +8,11 @@ Currently building [Space Kickers](https://playspacekickers.com).
 
 ## More projects
 
+- **[Pixel PDF](https://github.com/dreadwing5/pixel-pdf):** a native PDF reader for Linux. Annotate, read scans, and ask your PDFs questions with your own AI.
 - **[Draw Tweaks](https://github.com/dreadwing5/draw-tweaks):** draw on your screen from the GNOME top bar.
 - **[Pixel Assistant](https://github.com/dreadwing5/pixel-assistant):** a voice assistant that talks Hindi and English and passes work to Claude Code.
 - **[Claude Usage for GNOME](https://github.com/dreadwing5/claude-usage-gnome):** see how much of your Claude limit you have used, in the top bar.
-- **[Live Captions](https://github.com/dreadwing5/live-captions):** see-through live captions for your mic and computer sound.
-- **[Laser Warfare](https://github.com/dreadwing5/laser-warfare-unity):** a 2D arcade shooter made in Unity.
-- **[eMithru](https://github.com/dreadwing5/eMithru):** a platform for educators, mentors and mentees.
+- **[Pixel Caption](https://github.com/dreadwing5/pixel-caption):** see-through live captions for your mic and computer sound.
 
 ![My most used languages on GitHub](stats.svg)
 
