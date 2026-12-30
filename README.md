@@ -8,9 +8,10 @@ Currently building [Space Kickers](https://playspacekickers.com).
 
 ## More projects
 
-- **[Live Captions](https://github.com/dreadwing5/live-captions):** see-through live captions for Windows, for your mic and computer sound.
-- **[Pixel Cat](https://github.com/dreadwing5/pixel-cat):** a voice assistant for the Windows desktop that talks Hindi and English and passes work to Claude Code.
-- **[Reactivities](https://github.com/dreadwing5/Reactivities):** Clean Architecture with .NET on the backend, and React with TypeScript on the frontend.
+- **[Draw Tweaks](https://github.com/dreadwing5/draw-tweaks):** draw on your screen from the GNOME top bar.
+- **[Pixel Assistant](https://github.com/dreadwing5/pixel-assistant):** a voice assistant that talks Hindi and English and passes work to Claude Code.
+- **[Claude Usage for GNOME](https://github.com/dreadwing5/claude-usage-gnome):** see how much of your Claude limit you have used, in the top bar.
+- **[Live Captions](https://github.com/dreadwing5/live-captions):** see-through live captions for your mic and computer sound.
 - **[Laser Warfare](https://github.com/dreadwing5/laser-warfare-unity):** a 2D arcade shooter made in Unity.
 - **[eMithru](https://github.com/dreadwing5/eMithru):** a platform for educators, mentors and mentees.
 
