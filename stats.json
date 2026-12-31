@@ -2,27 +2,27 @@
   "languages": [
     {
       "name": "C#",
-      "percent": 38
+      "percent": 46
     },
     {
       "name": "TypeScript",
-      "percent": 22
+      "percent": 20
     },
     {
       "name": "JavaScript",
-      "percent": 19
+      "percent": 16
     },
     {
       "name": "Java",
-      "percent": 8
+      "percent": 7
     },
     {
       "name": "C",
       "percent": 4
     },
     {
-      "name": "Shell",
-      "percent": 3
+      "name": "ShaderLab",
+      "percent": 2
     }
   ]
 }
